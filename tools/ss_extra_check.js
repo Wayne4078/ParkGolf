@@ -7,7 +7,7 @@ const MOCK=pass=>`window.AIT_CFG={ad:'g',sku:'s'}; window.__AIT_BUILD=1; window.
   loadFullScreenAd(o){ setTimeout(()=>o.onEvent({type:'loaded'}),50) }, showFullScreenAd(o){ __ad++; setTimeout(()=>{o.onEvent({type:'userEarnedReward'});o.onEvent({type:'dismissed'})},50) } };`;
 const R=[]; const ok=(n,c,i)=>{ R.push(!!c); console.log((c?'통과':'실패'),n,i!==undefined?JSON.stringify(i):''); };
 async function page(br,pass){ const ctx=await br.newContext({...devices['iPhone 13']}); await ctx.addInitScript(MOCK(pass)); const pg=await ctx.newPage(); pg.errs=[]; pg.on('pageerror',e=>pg.errs.push(e.message));
-  await pg.goto((process.env.BASE||'http://localhost:8765')+'/index.html?sim'); await pg.waitForTimeout(300);
+  await pg.goto((process.env.BASE||'http://localhost:8765')+'/index.html?sim&nokit'); await pg.waitForTimeout(300);
   await pg.evaluate(p=>{ localStorage.clear(); if(p) localStorage.setItem('opg_pass','1'); },pass); await pg.reload(); await pg.waitForTimeout(3800); return pg; }
 // 오늘 3판(또는 한 판 더까지) 끝난 상태를 저장값으로 만들고, 시작 화면 슈퍼샷 버튼(출석부)으로 들어감
 const setDay=(pg,ex,lastWon,inStage)=>pg.evaluate(([ex,lastWon,inStage])=>{ const T=__pg.TODAY; const s=[{used:4,won:true},{used:4,more:1},{used:4}]; for(let i=0;i<ex;i++) s.push({used:5,more:1,won:i===ex-1&&lastWon});

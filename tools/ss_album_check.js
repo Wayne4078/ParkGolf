@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright');
 const R=[]; const ok=(n,c,i)=>{ R.push(!!c); console.log((c?'통과':'실패'),n,i!==undefined?JSON.stringify(i):''); };
 async function page(br,pass){ const ctx=await br.newContext({...devices['iPhone 13']}); const pg=await ctx.newPage(); pg.errs=[]; pg.on('pageerror',e=>pg.errs.push(e.message));
-  await pg.goto((process.env.BASE||'http://localhost:8765')+'/index.html?sim'); await pg.evaluate(p=>{ localStorage.clear(); localStorage.setItem('opg_lesson_done','1'); if(p) localStorage.setItem('opg_pass','1'); },pass); await pg.reload(); await pg.waitForTimeout(3800); return pg; }
+  await pg.goto((process.env.BASE||'http://localhost:8765')+'/index.html?sim&nokit'); await pg.evaluate(p=>{ localStorage.clear(); localStorage.setItem('opg_lesson_done','1'); if(p) localStorage.setItem('opg_pass','1'); },pass); await pg.reload(); await pg.waitForTimeout(3800); return pg; }
 const done=pg=>pg.evaluate(()=>{ const T=__pg.TODAY; localStorage.setItem('opg_ss',JSON.stringify({date:T,cur:3,ex:0,s:[{used:4,won:true},{used:4},{used:4}]})); localStorage.setItem('opg_ss_log',JSON.stringify({[T]:'win'})); document.querySelectorAll('.screen').forEach(e=>e.hidden=true); document.getElementById('start').hidden=false; __pg.SSUI.refresh(); });
 const vis=(pg,id)=>pg.evaluate(id=>{ const e=document.getElementById(id); return !!e&&!e.hidden; },id);
 (async()=>{ const br=await chromium.launch();

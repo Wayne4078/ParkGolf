@@ -15,7 +15,7 @@ await pg.goto((process.env.BASE||'http://localhost:8765/')+'index.html?sim'+(MOD
 await pg.evaluate(()=>{ localStorage.clear(); localStorage.setItem('opg_lesson_done','1'); });await pg.reload();await pg.waitForTimeout(4500); // v88: 처음 손님은 배우기 1홀 뒤 바로 우리 동네로 가므로(tools/onboard_check.js가 봄) 여기선 배운 손님으로 전 코스 흐름만
 const res=await pg.evaluate(async()=>{ const out=[]; const P=__pg; const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const hide=()=>['title','journey','start','end','how','practice','pause','lessonDone','holeDone','ssEnd','ssMid','ss'].forEach(id=>{const e=document.getElementById(id); if(e) e.hidden=true});
-  for(const k of ['lesson','home','jamsil','hapcheon','pond','ferry','lake','sea','temple','reed','village','sunrise','range']){
+  for(const k of ['lesson','home','jamsil','hapcheon','pond','ferry','lake','sea','temple','reed','village','sunrise','harbor','valley','bamboo','kite','range']){
     try{ hide(); P.setCourse(k); P.startRound(k==='range'?'practice':'today'); await sleep(200);
       const n=P.HOLES.length;
       for(let i=0;i<(k==='range'?3:n);i++){
@@ -26,7 +26,7 @@ const res=await pg.evaluate(async()=>{ const out=[]; const P=__pg; const sleep=m
         if(!S.holeOver) P.holeOut(false,true);
         await sleep(30); document.getElementById('next').click(); await sleep(60);
       }
-      await sleep(1500); if(P.paper.isOpen()) P.paper.back(); await sleep(300);
+      await sleep(1500); const ask=document.querySelector('.ask-stage'); if(k!=='lesson'&&k!=='range') out.push(k+': stage='+(!!ask&&/완주/.test(ask.textContent))); if(ask){ ask.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); } for(let w=0;w<40&&document.getElementById('end').hidden&&!P.paper.isOpen()&&document.getElementById('lessonDone').hidden&&k!=='range';w++) await sleep(150); await sleep(1200); if(P.paper.isOpen()) P.paper.back(); await sleep(300);
       out.push(k+': end='+(!document.getElementById('end').hidden||!document.getElementById('lessonDone').hidden||k==='range'));
     }catch(e){ out.push(k+': THROW '+e.message); }
   }

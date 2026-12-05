@@ -4,7 +4,7 @@ const SIZES=[[320,512,'아주 작은 폰 320×568'],[360,584,'작은 안드로�
 const SHOTS=process.argv[2]||'';
 (async()=>{ const br=await chromium.launch(); let bad=0;
 for(const [w,h,name] of SIZES){ const pg=await (await br.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:true,isMobile:true})).newPage();
-  await pg.goto('http://localhost:8765/index.html?sim'); await pg.waitForTimeout(300); await pg.evaluate(()=>localStorage.clear()); await pg.reload(); await pg.waitForTimeout(3800);
+  await pg.goto('http://localhost:8765/index.html?sim&nokit'); await pg.waitForTimeout(300); await pg.evaluate(()=>localStorage.clear()); await pg.reload(); await pg.waitForTimeout(3800);
   const see=async(scr,btns)=>{ const r=await pg.evaluate(([scr,btns])=>{ const hide=['title','journey','start','end','how','practice','pause','lessonDone','holeDone'];
       return btns.map(id=>{ const e=document.getElementById(id); if(!e||e.hidden||!e.offsetParent) return [id,'안 보임(숨김)']; const b=e.getBoundingClientRect();
         return [id, b.bottom<=innerHeight+0.5 ? '보임' : '가려짐 '+Math.round(b.bottom-innerHeight)+'px']; }); },[scr,btns]);

@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'); const fs=require('fs');
 const OUT=process.env.OUT||'qa_shots'; fs.mkdirSync(OUT,{recursive:true});
 const SIZES=[[360,584],[375,611],[393,762]];
-const KS=process.argv.slice(2).length?process.argv.slice(2):['lesson','home','jamsil','hapcheon','range','pond','ferry','lake','sea','temple','reed','village','sunrise'];
+const KS=process.argv.slice(2).length?process.argv.slice(2):['lesson','home','jamsil','hapcheon','range','pond','ferry','lake','sea','temple','reed','village','sunrise','harbor','valley','bamboo','kite'];
 const R=[]; const ok=(n,c,i)=>{ R.push(!!c); if(!c) console.log('실패',n,i!==undefined?JSON.stringify(i):''); };
 (async()=>{ const br=await chromium.launch();
  for(const [w,h] of SIZES){ const ctx=await br.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true}); const pg=await ctx.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(e.message));

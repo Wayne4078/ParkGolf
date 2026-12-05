@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
  const r=await pg.evaluate(()=>{ const P=__pg,S=P.S; document.querySelectorAll('.screen,#title,#rating,#holeDone').forEach(e=>e.hidden=true);
    let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; const gauss=()=>{ let u=0,v=0; while(!u)u=rnd(); while(!v)v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
    const out={}; let tot={a:[0,0],f:[0,0]};
-   for(const k of ['home','jamsil','hapcheon','pond','ferry','lake','sea','temple','reed','village','sunrise']){ P.setCourse(k); P.startRound('practice'); S.wx='clear'; S.ball='normal';
+   for(const k of ['home','jamsil','hapcheon','pond','ferry','lake','sea','temple','reed','village','sunrise','harbor','valley','bamboo','kite']){ P.setCourse(k); P.startRound('practice'); S.wx='clear'; S.ball='normal';
      let a=[0,0], f=[0,0];
      for(let i=0;i<P.HOLES.length;i++){ S.hi=i; S.pins[i]=0; P.loadHole(); S.intro=null; const t0={...S.pos}, c=P.cup(), base=Math.atan2(c[1]-t0.y,c[0]-t0.x);
        for(const [grp,lo,hi,n] of [['a',0.2,1,60],['f',0.9,1,30]]) for(let j=0;j<n;j++){ const ang=base+gauss()*1.5*Math.PI/180, pw=lo+(hi-lo)*rnd();

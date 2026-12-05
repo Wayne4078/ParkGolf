@@ -17,7 +17,7 @@ const MOCK=o=>`(()=>{ const T=new Date('${o.phone}T${o.hour||'12'}:00:00').getTi
   IAP:{getCompletedOrRefundedOrders:async()=>({orders:${o.pass?"[{sku:'s',status:'COMPLETED',orderId:'o1'}]":"[]"}}),getPendingOrders:async()=>({orders:[]}),createOneTimePurchaseOrder(){}},
   loadFullScreenAd(x){ setTimeout(()=>window.__adFail?x.onError(new Error('nofill')):x.onEvent({type:'loaded'}),30) }, showFullScreenAd(x){ window.__ad++; setTimeout(()=>{x.onEvent({type:'userEarnedReward'});x.onEvent({type:'dismissed'})},30) } };`;
 const R=[]; const ok=(n,c,i)=>{ R.push(!!c); if(!c||process.env.V) console.log((c?'통과':'실패'),n,i!==undefined?JSON.stringify(i):''); };
-const BASE=(process.env.BASE||'http://localhost:8765')+'/'+(process.env.PAGE||'index.html')+'?sim';
+const BASE=(process.env.BASE||'http://localhost:8765')+'/'+(process.env.PAGE||'index.html')+'?sim&nokit';
 async function open(br,o,keep){ const ctx=await br.newContext({...devices[DEV]}); await ctx.addInitScript(MOCK(o)); const pg=await ctx.newPage(); pg.errs=[]; pg.on('pageerror',e=>pg.errs.push(e.message));
   await pg.goto(BASE); await pg.waitForTimeout(300);
   await pg.evaluate(([p,k])=>{ localStorage.clear(); sessionStorage.clear(); if(k){ const o=JSON.parse(k); for(const x in o) localStorage.setItem(x,o[x]); } if(p) localStorage.setItem('opg_pass','1'); localStorage.setItem('opg_lesson_done','1'); },[o.pass,keep||null]);
